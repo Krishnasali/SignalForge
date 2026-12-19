@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment health · SignalForge</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header><nav>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>SignalForge</div>
+<span class="meta">Local workspace</span></nav></header>
+<main>
+<div class="row intro"><div><div class="eyebrow">Machine learning</div><h1>Equipment health</h1></div>
+<div class="actions"><button id="demo">Reset demo</button><button class="primary" id="open">↑ Import CSV</button><input id="file" type="file" accept=".csv" hidden></div></div>
+<div id="error" role="alert"></div>
+<div class="metrics">
+<div class="metric"><small>Test alerts</small><b id="m0">–</b></div>
+<div class="metric"><small>Precision</small><b id="m1">–</b></div>
+<div class="metric"><small>Recall</small><b id="m2">–</b></div>
+<div class="metric"><small>F1 score</small><b id="m3">–</b></div>
+</div>
+<div class="grid"><div class="stack">
+<section class="panel"><div class="bar"><h2>Anomaly score</h2><span class="tag" id="range">Test window</span></div>
+<div class="pad">
+<div class="row sub"><span>● Model score &nbsp; <span style="color:#c35321">● Alert</span></span><span id="cut"></span></div>
+<canvas id="chart" width="1440" height="520" aria-label="Test scores by time step. Dots above the threshold are alerts."></canvas>
+<div id="hint" class="sub" aria-live="polite">Move over the chart to inspect a reading.</div>
+</div></section>
+<section class="panel"><div class="bar"><h2>Alert review</h2><button id="export" disabled>↓ All test scores</button></div>
+<div class="scroll"><table><thead><tr><th>Step</th><th>Score</th><th>Largest deviation</th><th>Label</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div>
+<div class="stack">
+<section class="panel"><div class="bar"><h2>Experiment</h2><span class="tag" id="source">Synthetic</span></div>
+<div class="pad"><label for="method">Detection model</label>
+<select id="method"><option value="ensemble">Isolation Forest + robust Z</option><option value="forest">Isolation Forest</option><option value="robust">Robust Z</option></select>
+<hr><label class="row" for="q">Calibration percentile <output id="pct">98%</output></label>
+<input type="range" min="90" max="99.9" step="0.1" value="98" id="q">
+<p>A lower percentile flags more readings.</p><hr>
+<button id="run" class="primary" style="width:100%">Run experiment</button></div></section>
+<section class="panel"><div class="bar"><h2>Chronological split</h2></div><div class="pad">
+<div style="height:9px;border-radius:5px;background:linear-gradient(90deg,#5947cf 35%,#baaef6 35% 50%,#51b4ab 50%);margin-bottom:14px"></div>
+<div class="row sub" id="split"></div><hr>
+<div id="matrix"></div>
+</div></section>
+<section class="panel"><div class="pad"><h2>Bring your own data</h2>
+<p>Start with a healthy first half. Use one chronological row per reading. Labels are optional.</p>
+<a href="sample.csv" download>Download sample CSV ↗</a></div></section>
+</div></div>
+<footer>Offline experiment • Scores are relative to this run. The largest deviation suggests which sensor to inspect first.</footer>
+</main><script src="ui.js"></script></body></html>
